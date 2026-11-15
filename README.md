@@ -51,3 +51,5 @@ ClassScout product changes → `moldovancsaba/classscout` (`dev` / `preview` / `
 - ClassScout product: `moldovancsaba/classscout`
 - Management engine: `moldovancsaba/management`
 - Vercel project (docs site): `narimato/sovereign.content`
+
+[Project board review and manual movement journal](docs/PROJECT_BOARD_MOVEMENT_LOG.md).
