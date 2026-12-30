@@ -2,11 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Anchor, Text } from "@mantine/core";
 import {
+  Anchor,
   DocsShell,
+  LabelText,
+  MetadataText,
+  SidebarNav,
   SidebarNavItem,
-} from "@sovereignsquad/gds-core/client";
+} from "@sovereignsquad/gds/client";
 import type { ReactNode } from "react";
 import { DOC_NAV, isNavActive } from "@/lib/nav";
 
@@ -14,7 +17,7 @@ export function SiteDocsShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   const primaryNavigation = (
-    <>
+    <SidebarNav>
       {DOC_NAV.map((item) => (
         <SidebarNavItem
           key={item.id}
@@ -24,29 +27,22 @@ export function SiteDocsShell({ children }: { children: ReactNode }) {
           active={isNavActive(pathname, item.href)}
         />
       ))}
-    </>
+    </SidebarNav>
   );
 
   return (
     <DocsShell
       brand={
-        <Anchor
-          component={Link}
-          href="/"
-          underline="never"
-          fw={700}
-          c="var(--mantine-color-text)"
-          style={{ letterSpacing: "-0.02em" }}
-        >
-          Sovereign Content
+        <Anchor component={Link} href="/" underline="never">
+          <LabelText>Sovereign Content</LabelText>
         </Anchor>
       }
       headerContext="Process SSOT"
       primaryNavigation={primaryNavigation}
       contentWidth="xl"
       mobileNavigationMode="drawer"
-      footer={
-        <Text size="sm" c="dimmed" maw={720}>
+      pageFooter={
+        <MetadataText>
           SSOT for agentic catalogue improvement. Content stays in data stores; this site holds
           transfer knowledge only. UI via{" "}
           <Anchor
@@ -57,7 +53,7 @@ export function SiteDocsShell({ children }: { children: ReactNode }) {
             General Design System
           </Anchor>
           .
-        </Text>
+        </MetadataText>
       }
     >
       {children}

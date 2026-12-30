@@ -21,10 +21,14 @@ and [`CORE-TEAM-STATUS.md`](./CORE-TEAM-STATUS.md).
 ## Local (docs site)
 
 ```bash
-npm install   # uses vendor/*.tgz for @sovereignsquad/gds-* (no GitHub Packages needed)
+npm install   # General Design System packages come from npmjs.com; no token needed
 npm run dev   # http://localhost:3010
-npm run build
+npm run check # types, design system compliance and build; run before every push
 ```
+
+Every colour, size, font and interface part comes from the General Design System
+(`@sovereignsquad/gds`). The brand choices are in `src/theme/site.ts`. `gds-adoption.json` allows no
+exceptions.
 
 `tsconfig.json` excludes `content.*` and `fleet/` so agent/fleet TypeScript does not enter the docs
 build.

@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocShell, DocCallout } from "@/components/DocShell";
+import {
+  DocCallout,
+  DocCode,
+  DocShell,
+  DocTable,
+  DocTableBody,
+  DocTableCell,
+  DocTableHead,
+  DocTableHeader,
+  DocTableRow,
+} from "@/components/DocShell";
 
 export const metadata: Metadata = {
   title: "Cursor environment",
@@ -69,7 +79,7 @@ export default function CursorEnvironmentPage() {
         </a>
         .
       </p>
-      <pre>{`# Single wake — run in order (empty sub-steps OK)
+      <DocCode code={`# Single wake — run in order (empty sub-steps OK)
 npm run catalog:about-curate -- --limit 15
 npm run catalog:quality-loop -- --score-limit 100 --improve-limit 40
 npm run catalog:media-curate -- --limit 25
@@ -77,7 +87,7 @@ npm run catalog:autopilot -- --ticks 10 --requeue-limit 10
 npm run catalog:hygiene
 npm run serving:reconcile -- --limit 200
 npm run catalog:find -- --until-found --max-cells 8   # agent executes; stop on seed
-npm run catalog:self-heal -- --digest                # HiTL classes; leave timer subscribed`}</pre>
+npm run catalog:self-heal -- --digest                # HiTL classes; leave timer subscribed`} />
 
       <h2>FIND playbook (Cloud Agent)</h2>
       <ol>
@@ -186,35 +196,35 @@ npm run catalog:self-heal -- --digest                # HiTL classes; leave timer
         hygiene/reconcile → FIND until-found → self-heal digest. Rule: “Mongo only — no git content;
         no AI Gateway on these ticks.” Example intent (not a vendor API dump):
       </p>
-      <pre>{`Every ~1h: in the vertical checkout, run the catalog orchestrator
+      <DocCode code={`Every ~1h: in the vertical checkout, run the catalog orchestrator
 (about → quality → media → autopilot → hygiene → FIND --until-found →
-catalog:self-heal --digest). Report one combined summary. Leave this timer subscribed.`}</pre>
+catalog:self-heal --digest). Report one combined summary. Leave this timer subscribed.`} />
 
       <h2>Delivery boundary</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Change type</th>
-            <th>Goes to</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>About / media / card state</td>
-            <td>Mongo (and serving)</td>
-          </tr>
-          <tr>
-            <td>New CLI, bugfix, docs</td>
-            <td>Feature branch → PR → release branch</td>
-          </tr>
-          <tr>
-            <td>Transfer knowledge</td>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Change type</DocTableHeader>
+            <DocTableHeader>Goes to</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>About / media / card state</DocTableCell>
+            <DocTableCell>Mongo (and serving)</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>New CLI, bugfix, docs</DocTableCell>
+            <DocTableCell>Feature branch → PR → release branch</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Transfer knowledge</DocTableCell>
+            <DocTableCell>
               This repo (<code>sovereign.content</code>) → Vercel docs site
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
 
       <h2>Feed findings back</h2>
       <p>

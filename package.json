@@ -8,7 +8,10 @@
     "build": "next build",
     "start": "next start -p 3010",
     "lint": "next lint",
-    "fleet:daily-swot": "node fleet/scripts/daily-swot.mjs"
+    "fleet:daily-swot": "node fleet/scripts/daily-swot.mjs",
+    "typecheck": "tsc --noEmit",
+    "gds:check": "gds-compliance check --manifest ./gds-adoption.json",
+    "check": "npm run typecheck && npm run gds:check && npm run build"
   },
   "dependencies": {
     "@mantine/core": "7.17.8",
@@ -16,8 +19,8 @@
     "@mantine/hooks": "7.17.8",
     "@mantine/modals": "7.17.8",
     "@mantine/notifications": "7.17.8",
-    "@sovereignsquad/gds-core": "file:vendor/sovereignsquad-gds-core-6.7.0.tgz",
-    "@sovereignsquad/gds-theme": "file:vendor/sovereignsquad-gds-theme-6.7.0.tgz",
+    "@sovereignsquad/gds": "7.18.0",
+    "@sovereignsquad/gds-theme": "7.18.0",
     "@tabler/icons-react": "3.34.1",
     "dayjs": "1.11.13",
     "next": "^15.5.2",
@@ -25,6 +28,7 @@
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
+    "@sovereignsquad/gds-compliance": "7.18.0",
     "@types/node": "^22.16.5",
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.1.7",
@@ -32,5 +36,8 @@
   },
   "engines": {
     "node": "22.x"
+  },
+  "overrides": {
+    "postcss": "^8.5.28"
   }
 }

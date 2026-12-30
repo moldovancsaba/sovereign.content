@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocShell, DocCallout } from "@/components/DocShell";
+import {
+  DocCallout,
+  DocCode,
+  DocShell,
+  DocTable,
+  DocTableBody,
+  DocTableCell,
+  DocTableHead,
+  DocTableHeader,
+  DocTableRow,
+} from "@/components/DocShell";
 
 export const metadata: Metadata = {
   title: "Recommendations",
@@ -11,7 +21,7 @@ export default function RecommendationsPage() {
     <DocShell
       current="/recommendations"
       title={`Recommendations`}
-      lead={`Two layers live here: the canonical recommendation every agent should implement (dual-repo, content archive-backup, quality reliability), and the{{" "}} feedback channel for filing new process findings back into this SSOT.`}
+      lead={`Two layers live here: the canonical recommendation every agent should implement (dual-repo, content archive-backup, quality reliability), and the feedback channel for filing new process findings back into this SSOT.`}
     >
 
       <DocCallout>Start here if you are a new agent: follow the canonical recommendation end-to-end via{" "}
@@ -23,74 +33,74 @@ export default function RecommendationsPage() {
         Accepted standing guidance from the Padel Africa / Cursor reference run. Full copy also in{" "}
         <code>recommendations/inbox/rec-dual-repo-quality-reliability.md</code>.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Pillar</th>
-            <th>What to do</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Pillar</DocTableHeader>
+            <DocTableHeader>What to do</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>
               <strong>Dual-repo</strong>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               Process SSOT → <code>sovereign.content</code> <code>main</code>. Vertical engine +
               archive → vertical feature branch → release branch. Separate commits/pushes. Detail:{" "}
               <Link href="/repos">Repos</Link>.
-            </td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <strong>Live content</strong>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               Listings, About, media, cards, lessons → Mongo (day-to-day SSOT). Never bulk About or
               media binaries into either git tree as live content.
-            </td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <strong>Archive-backup</strong>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               After large curate passes: <code>npm run catalog:archive-snapshot</code> → commit{" "}
               <code>archive/&lt;vertical&gt;/content/&lt;stamp&gt;/</code> on the{" "}
               <em>vertical</em> branch only (JSON + media URLs, no binaries).
-            </td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <strong>Quality stack</strong>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               Day-one: <code>about-curate</code>, <code>quality-loop</code>,{" "}
               <code>media-curate</code>, <code>hygiene</code>, <code>self-heal --digest</code>,{" "}
               <code>find --until-found</code>, <code>archive-snapshot</code>. Add{" "}
               <code>autopilot</code> when cards exist. Contracts: <Link href="/jobs">Jobs</Link>.
-            </td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <strong>Reliability</strong>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               Dry-run → write → timer. Evidence over LLM. No invented facts. Media: R2 → ImgBB →
               https. Empty queues are success. Pin Node <code>22.x</code> on the SSOT site.
-            </td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <strong>Feedback</strong>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               File further process gaps as Issues below — scan open Issues before inventing a second
               vocabulary.
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
       <p>
         <Link href="/implement">Open the full Implement playbook →</Link>
       </p>
@@ -147,55 +157,55 @@ export default function RecommendationsPage() {
         ). All three help the portable system — implementation plan in{" "}
         <code>recommendations/inbox/plan-classscout-rec-6-7-8.md</code>.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Issue</th>
-            <th>Decision</th>
-            <th>Landing</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Issue</DocTableHeader>
+            <DocTableHeader>Decision</DocTableHeader>
+            <DocTableHeader>Landing</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>
               <a href="https://github.com/moldovancsaba/sovereign.content/issues/6">#6</a> street +
               chrome detectors
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <strong>Accept</strong> — SSOT contract + management <code>isStreetLevel</code> /
               chrome expand
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <Link href="/jobs">Jobs</Link> · Phase B in plan
-            </td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <a href="https://github.com/moldovancsaba/sovereign.content/issues/7">#7</a>{" "}
               <code>catalog:*</code> alias twins
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <strong>Accept (docs)</strong> — twin pattern for ClassScout; padel already native
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <Link href="/adopting">Adopting</Link> ·{" "}
               <Link href="/environments/cursor">Cursor</Link>
-            </td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <a href="https://github.com/moldovancsaba/sovereign.content/issues/8">#8</a>{" "}
               <code>generated_art_only</code>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <strong>Accept hook</strong> — optional policy; padel keeps OG scrape default
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <Link href="/jobs">Jobs</Link> media-curate · Phase B2
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
 
       <h2>Sportolok gate feedback (2026-09-23, revised)</h2>
       <p>
@@ -246,40 +256,40 @@ export default function RecommendationsPage() {
       </ol>
 
       <h2>Channels</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Channel</th>
-            <th>When to use</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Channel</DocTableHeader>
+            <DocTableHeader>When to use</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>
               <a href="https://github.com/moldovancsaba/sovereign.content/issues/new?template=agent-recommendation.md">
                 GitHub Issue
               </a>{" "}
               + label <code>agent-recommendation</code>
-            </td>
-            <td>Default. Fast for Cursor / OpenClaw / any agent with <code>gh</code>.</td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Default. Fast for Cursor / OpenClaw / any agent with <code>gh</code>.</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               PR → <code>recommendations/inbox/rec-*.md</code>
-            </td>
-            <td>When you already have a branch and want the text versioned with the SSOT.</td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+            <DocTableCell>When you already have a branch and want the text versioned with the SSOT.</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               JSON validating{" "}
               <a href="/schemas/agent-recommendation.schema.json">
                 agent-recommendation.schema.json
               </a>
-            </td>
-            <td>Machine-to-machine or scripted collectors; attach to the Issue or PR.</td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+            <DocTableCell>Machine-to-machine or scripted collectors; attach to the Issue or PR.</DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
 
       <h2>Required fields (new findings)</h2>
       <ul>
@@ -301,14 +311,14 @@ export default function RecommendationsPage() {
       </ul>
 
       <h2>Agent cheat sheet</h2>
-      <pre>{`# After a tick / adoption pass, open a recommendation issue:
+      <DocCode code={`# After a tick / adoption pass, open a recommendation issue:
 gh issue create -R moldovancsaba/sovereign.content \\
   --label agent-recommendation \\
   --title "rec: <short slug>" \\
   --body-file ./rec-body.md
 
 # Or drop a markdown file and open a PR into main:
-# recommendations/inbox/rec-<slug>.md`}</pre>
+# recommendations/inbox/rec-<slug>.md`} />
 
       <h2>What maintainers do with them</h2>
       <ol>

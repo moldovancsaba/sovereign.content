@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocShell, DocCallout } from "@/components/DocShell";
+import {
+  DocCallout,
+  DocCode,
+  DocShell,
+  DocTable,
+  DocTableBody,
+  DocTableCell,
+  DocTableHead,
+  DocTableHeader,
+  DocTableRow,
+} from "@/components/DocShell";
 
 export const metadata: Metadata = {
   title: "OpenClaw environment",
@@ -80,7 +90,7 @@ export default function OpenClawEnvironmentPage() {
         the next job the way it can on Cursor, so each step below is its own scheduled entry,
         round-robined with every other client&apos;s jobs on the same queue:
       </p>
-      <pre>{`# One queue, one job per turn, every ~150s — not a single chained wake
+      <DocCode code={`# One queue, one job per turn, every ~150s — not a single chained wake
 <vertical>-discovery     # find: web-research -> qualify -> submit
 <vertical>-enrichment    # hygiene: geo / price / venue-model / contact backfill on existing records
 <vertical>-maintenance   # oldest-verified-first re-check (classscout only)
@@ -89,7 +99,7 @@ export default function OpenClawEnvironmentPage() {
 catalog_completeness.py  # per-field presence census, written to disk, tracked over time
 catalog_quality_loop.py  # re-score published About against the SAME rules write-time uses; bounded improve
 catalog_media_curate.py  # image-coverage report + a real-photo retry (no art generation here)
-catalog_self_heal.py     # heal-first signal read by a human-run orchestrator; not yet load-bearing`}</pre>
+catalog_self_heal.py     # heal-first signal read by a human-run orchestrator; not yet load-bearing`} />
 
       <h2>Find playbook</h2>
       <ol>
@@ -179,37 +189,37 @@ catalog_self_heal.py     # heal-first signal read by a human-run orchestrator; n
         hard rule: only one job runs at a time, whatever client it belongs to, so the one local
         model never serves two callers at once. Example intent (not a literal script):
       </p>
-      <pre>{`Every ~150s: if no job is running and the cool-down has cleared,
+      <DocCode code={`Every ~150s: if no job is running and the cool-down has cleared,
 start the next enabled job in the queue (round-robin across every
 client), hard-kill it at 480s if it has not finished, record the
 outcome either way, and move on. A full rotation of every enabled
-job takes hours by design — safety over throughput.`}</pre>
+job takes hours by design — safety over throughput.`} />
 
       <h2>Delivery boundary</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Change type</th>
-            <th>Goes to</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Listing / card state</td>
-            <td>The vertical&apos;s own database, via its public ingest API only</td>
-          </tr>
-          <tr>
-            <td>New job, bugfix, docs</td>
-            <td>This environment&apos;s own private workspace repository</td>
-          </tr>
-          <tr>
-            <td>Transfer knowledge</td>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Change type</DocTableHeader>
+            <DocTableHeader>Goes to</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>Listing / card state</DocTableCell>
+            <DocTableCell>The vertical&apos;s own database, via its public ingest API only</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>New job, bugfix, docs</DocTableCell>
+            <DocTableCell>This environment&apos;s own private workspace repository</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Transfer knowledge</DocTableCell>
+            <DocTableCell>
               This repo (<code>sovereign.content</code>) → Vercel docs site
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
 
       <h2>Feed findings back</h2>
       <p>
