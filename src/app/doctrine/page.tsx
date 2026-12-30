@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
-import { DocShell, DocCallout } from "@/components/DocShell";
+import {
+  DocCallout,
+  DocShell,
+  DocTable,
+  DocTableBody,
+  DocTableCell,
+  DocTableHead,
+  DocTableHeader,
+  DocTableRow,
+} from "@/components/DocShell";
 
 export const metadata: Metadata = {
   title: "Doctrine",
@@ -52,37 +61,37 @@ export default function DoctrinePage() {
       </ol>
 
       <h2>System shape</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Layer</th>
-            <th>Owns</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Vertical app (e.g. management)</td>
-            <td>Catalog schema, CLIs, crons, serving, public site</td>
-          </tr>
-          <tr>
-            <td>Data store</td>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Layer</DocTableHeader>
+            <DocTableHeader>Owns</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>Vertical app (e.g. management)</DocTableCell>
+            <DocTableCell>Catalog schema, CLIs, crons, serving, public site</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Data store</DocTableCell>
+            <DocTableCell>
               <code>listings</code>, <code>content_cards</code>, curated abouts, quality recs /
               lessons, media
-            </td>
-          </tr>
-          <tr>
-            <td>Agent runtime</td>
-            <td>Timed ticks, research, PR delivery, env secrets</td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Agent runtime</DocTableCell>
+            <DocTableCell>Timed ticks, research, PR delivery, env secrets</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <strong>sovereign.content</strong> (this site)
-            </td>
-            <td>Doctrine, job contracts, environment playbooks, adoption checklist</td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+            <DocTableCell>Doctrine, job contracts, environment playbooks, adoption checklist</DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
 
       <h2>Proven reference loop</h2>
       <p>

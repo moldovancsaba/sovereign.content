@@ -1,6 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocShell, DocCallout } from "@/components/DocShell";
+import {
+  DocCallout,
+  DocCode,
+  DocShell,
+  DocTable,
+  DocTableBody,
+  DocTableCell,
+  DocTableHead,
+  DocTableHeader,
+  DocTableRow,
+} from "@/components/DocShell";
 
 export const metadata: Metadata = {
   title: "Implement",
@@ -23,61 +33,61 @@ export default function ImplementPage() {
         <code>CORE-TEAM-STATUS.md</code>.</DocCallout>
 
       <h2>0. Mental model</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Layer</th>
-            <th>Owns</th>
-            <th>Where</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Process SSOT</td>
-            <td>Doctrine, jobs, playbooks, recommendations</td>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Layer</DocTableHeader>
+            <DocTableHeader>Owns</DocTableHeader>
+            <DocTableHeader>Where</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>Process SSOT</DocTableCell>
+            <DocTableCell>Doctrine, jobs, playbooks, recommendations</DocTableCell>
+            <DocTableCell>
               <code>sovereign.content</code> site root → <code>main</code>
-            </td>
-          </tr>
-          <tr>
-            <td>Client agent</td>
-            <td>Timers, ingest client, FIND/self-heal playbooks, (sportolok) sovereign runtime</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Client agent</DocTableCell>
+            <DocTableCell>Timers, ingest client, FIND/self-heal playbooks, (sportolok) sovereign runtime</DocTableCell>
+            <DocTableCell>
               <code>sovereign.content/content.padelafrica/</code> or <code>sportolok/</code> on{" "}
               <code>main</code>
-            </td>
-          </tr>
-          <tr>
-            <td>Vertical engine</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Vertical engine</DocTableCell>
+            <DocTableCell>
               UI, pack, pipeline, public <code>/api/ingest</code>, operator <code>catalog:*</code>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <code>management</code> → PR to <code>main</code> (release = fast-forward)
-            </td>
-          </tr>
-          <tr>
-            <td>Live content</td>
-            <td>Listings / cards</td>
-            <td>Mongo — agents must not open it; use ingest API</td>
-          </tr>
-          <tr>
-            <td>Archive-backup</td>
-            <td>Dated JSON recovery copy (engine/ops)</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Live content</DocTableCell>
+            <DocTableCell>Listings / cards</DocTableCell>
+            <DocTableCell>Mongo — agents must not open it; use ingest API</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Archive-backup</DocTableCell>
+            <DocTableCell>Dated JSON recovery copy (engine/ops)</DocTableCell>
+            <DocTableCell>
               Management branch <code>archive/&lt;vertical&gt;/content/</code>
-            </td>
-          </tr>
-          <tr>
-            <td>Agent runtime</td>
-            <td>Timers, ingest, playbooks</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Agent runtime</DocTableCell>
+            <DocTableCell>Timers, ingest, playbooks</DocTableCell>
+            <DocTableCell>
               <code>content.padelafrica/</code> or <code>sportolok/</code> ·{" "}
               <Link href="/environments/cursor">Cursor</Link>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
       <p>
         Detail: <Link href="/repos">Repositories</Link> · <Link href="/doctrine">Doctrine</Link> ·{" "}
         <Link href="/jobs">Jobs</Link>
@@ -231,9 +241,9 @@ export default function ImplementPage() {
         Mongo remains live SSOT. GitHub holds a recoverable audit copy of facts — not binaries, not
         a second write path for day-to-day edits.
       </p>
-      <pre>{`VERTICAL=<id> MONGODB_DB=<id> npm run catalog:archive-snapshot
+      <DocCode code={`VERTICAL=<id> MONGODB_DB=<id> npm run catalog:archive-snapshot
 # writes archive/<vertical>/content/<timestamp>/
-# then: git add archive/ && commit + push on the vertical feature branch`}</pre>
+# then: git add archive/ && commit + push on the vertical feature branch`} />
       <ul>
         <li>
           Include: listing About + media <strong>URLs</strong>, curated abouts, quality rows, card
@@ -252,7 +262,7 @@ export default function ImplementPage() {
       </ul>
 
       <h2>6. Prove, then automate (Cursor)</h2>
-      <pre>{`# Dry-runs first
+      <DocCode code={`# Dry-runs first
 npm run catalog:quality-loop -- --dry-run --score-limit 20 --improve-limit 10
 npm run catalog:media-curate -- --dry-run --limit 5
 npm run catalog:about-curate -- --list
@@ -269,7 +279,7 @@ npm run catalog:hygiene
 npm run serving:reconcile -- --limit 200
 npm run catalog:find -- --until-found --max-cells 8   # agent executes; stop on seed
 npm run catalog:self-heal -- --digest
-npm run catalog:archive-snapshot   # then commit archive/ on the vertical branch`}</pre>
+npm run catalog:archive-snapshot   # then commit archive/ on the vertical branch`} />
       <p>
         Subscribe <strong>one</strong> <code>subscribe_timer</code> orchestrator only after dry-runs
         succeed. Empty sub-steps (<code>scanned: 0</code> / <code>ranTicks: 0</code>) are success —
@@ -320,19 +330,19 @@ npm run catalog:archive-snapshot   # then commit archive/ on the vertical branch
         <code>agent-recommendation</code>). Scan open Issues before inventing a second vocabulary.
         The dual-repo / archive / quality recommendation is already accepted — file deltas only.
       </p>
-      <pre>{`gh issue create -R moldovancsaba/sovereign.content \\
+      <DocCode code={`gh issue create -R moldovancsaba/sovereign.content \\
   --label agent-recommendation \\
   --title "rec: <short slug>" \\
-  --body-file ./rec-body.md`}</pre>
+  --body-file ./rec-body.md`} />
 
       <h2>9. Agent checklist (copy into vertical AGENTS.md)</h2>
-      <pre>{`## Sovereign dual-repo
+      <DocCode code={`## Sovereign dual-repo
 - Process SSOT: https://sovereigncontent.messmass.com (push moldovancsaba/sovereign.content main)
 - Implement guide: https://sovereigncontent.messmass.com/implement
 - Canonical rec: https://sovereigncontent.messmass.com/recommendations
 - Vertical work: this repo → release/<vertical>
 - Live content: Mongo only; archive via npm run catalog:archive-snapshot → archive/<vertical>/content/
-- Recommendations: file agent-recommendation Issues on sovereign.content`}</pre>
+- Recommendations: file agent-recommendation Issues on sovereign.content`} />
 
       <h2>10. Done when</h2>
       <ul>

@@ -1,18 +1,41 @@
 "use client";
 
 import Link from "next/link";
-import { Badge, Box, Button, Stack, Title, Text } from "@mantine/core";
+import { GdsGeneratedThumbnail } from "@sovereignsquad/gds";
 import {
-  EditorialHero,
+  AccentPanel,
+  BodyText,
+  Button,
   EditorialCard,
+  EditorialHero,
   FeatureBand,
-} from "@sovereignsquad/gds-core/client";
-import { IconRocket, IconGitBranch, IconDatabase, IconShieldCheck } from "@tabler/icons-react";
+  GdsBadge,
+  GdsBox,
+  GdsIcon,
+  GdsStack,
+  LabelText,
+  MetadataText,
+  SectionTitle,
+  SimpleGrid,
+} from "@sovereignsquad/gds/client";
+import { artworkColors } from "@/theme/site";
 import { ENVIRONMENTS } from "@/lib/environments";
+
+function EnvironmentArtwork({ name }: { name: string }) {
+  return (
+    <GdsGeneratedThumbnail
+      seed={name}
+      categories={[{ key: "environment", label: name, icon: "Launch" }]}
+      colors={artworkColors}
+      aspectRatio="16:9"
+      badges="none"
+    />
+  );
+}
 
 export default function HomePage() {
   return (
-    <Stack gap="xl" className="sc-home-hero" pb="xl">
+    <GdsStack gap="section-gap">
       <EditorialHero
         eyebrow="Sovereign Content"
         title="Transfer the system, not the listings."
@@ -30,56 +53,35 @@ export default function HomePage() {
           },
         ]}
         meta={[
-          { id: "gds", label: "GDS 6.7 editorial" },
+          { id: "gds", label: "GDS editorial" },
           { id: "vertical", label: "Vertical ref · padel-africa" },
           { id: "new", label: "Activity completeness shipped" },
         ]}
         media={
-          <Box
-            p="xl"
-            style={{
-              minHeight: 220,
-              borderRadius: "var(--mantine-radius-lg)",
-              background:
-                "linear-gradient(145deg, color-mix(in srgb, var(--mantine-color-blue-filled) 28%, transparent), color-mix(in srgb, var(--mantine-color-teal-filled) 22%, transparent))",
-              display: "grid",
-              placeItems: "center",
-            }}
-          >
-            <Stack gap="xs" align="center">
-              <Badge variant="light">Process SSOT</Badge>
-              <Text fw={700} ta="center">
-                Doctrine · Jobs · Environments
-              </Text>
-              <Text size="sm" c="dimmed" ta="center" maw={240}>
-                Live at sovereigncontent.messmass.com
-              </Text>
-            </Stack>
-          </Box>
+          <AccentPanel tone="blue">
+            <GdsStack align="center">
+              <GdsBadge label="Process SSOT" emphasis="soft" />
+              <LabelText>Doctrine · Jobs · Environments</LabelText>
+              <MetadataText>Live at sovereigncontent.messmass.com</MetadataText>
+            </GdsStack>
+          </AccentPanel>
         }
         mediaAlt="Sovereign Content process layers"
         mediaFade="soft-start"
       />
 
-      <Box className="sc-home-section">
-        <Title order={2} mb="xs" style={{ letterSpacing: "-0.02em" }}>
-          Where to build
-        </Title>
-        <Text c="dimmed" mb="md" maw={560}>
+      <GdsStack>
+        <SectionTitle order={2}>Where to build</SectionTitle>
+        <BodyText>
           Pick the runtime that will run the jobs. Cursor and OpenClaw have working playbooks;
           local daemon and Vercel Cron are stubs until theirs land.
-        </Text>
-        <Box
-          style={{
-            display: "grid",
-            gap: "1rem",
-            gridTemplateColumns: "repeat(auto-fit, minmax(16rem, 1fr))",
-          }}
-        >
+        </BodyText>
+        <SimpleGrid cols={{ base: 1, sm: 2, lg: 4 }} spacing="grid-gap">
           {ENVIRONMENTS.map((env) =>
             env.state === "ready" ? (
               <EditorialCard
                 key={env.id}
+                media={<EnvironmentArtwork name={env.name} />}
                 href={env.href}
                 eyebrow={env.status}
                 title={env.name}
@@ -91,6 +93,7 @@ export default function HomePage() {
             ) : (
               <EditorialCard
                 key={env.id}
+                media={<EnvironmentArtwork name={env.name} />}
                 eyebrow={env.status}
                 title={env.name}
                 description={env.summary}
@@ -100,16 +103,14 @@ export default function HomePage() {
               />
             ),
           )}
-        </Box>
-      </Box>
+        </SimpleGrid>
+      </GdsStack>
 
-      <Box className="sc-home-section">
-        <Title order={2} mb="xs" style={{ letterSpacing: "-0.02em" }}>
-          Reliability pillars
-        </Title>
-        <Text c="dimmed" mb="md" maw={560}>
+      <GdsStack>
+        <SectionTitle order={2}>Reliability pillars</SectionTitle>
+        <BodyText>
           What other agents implement end-to-end — see the canonical recommendation.
-        </Text>
+        </BodyText>
         <FeatureBand
           columns={4}
           variant="compact"
@@ -118,34 +119,34 @@ export default function HomePage() {
               id: "dual-repo",
               title: "Dual-repo",
               description: "Process SSOT on main; vertical engine + archive on the release branch.",
-              icon: <IconGitBranch size={18} />,
+              icon: <GdsIcon icon="Compare" />,
             },
             {
               id: "mongo",
               title: "Live Mongo",
               description: "About, media, cards, and lessons stay in the data store — not git.",
-              icon: <IconDatabase size={18} />,
+              icon: <GdsIcon icon="Archive" />,
             },
             {
               id: "archive",
               title: "Archive-backup",
               description: "Dated JSON snapshots on the vertical branch after curate passes.",
-              icon: <IconShieldCheck size={18} />,
+              icon: <GdsIcon icon="Verify" />,
             },
             {
               id: "quality",
               title: "Quality loop",
               description: "Timed catalog:* jobs — dry-run, then write, then subscribe_timer.",
-              icon: <IconRocket size={18} />,
+              icon: <GdsIcon icon="Launch" />,
             },
           ]}
         />
-        <Box mt="lg">
+        <GdsBox>
           <Button component={Link} href="/recommendations" variant="light">
             Open agent recommendation
           </Button>
-        </Box>
-      </Box>
-    </Stack>
+        </GdsBox>
+      </GdsStack>
+    </GdsStack>
   );
 }

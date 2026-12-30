@@ -1,13 +1,13 @@
 "use client";
 
-import { GdsProvider } from "@sovereignsquad/gds-theme/client";
-import { gdsEditorialPublicTheme } from "@sovereignsquad/gds-theme/client";
+import { GdsProvider } from "@sovereignsquad/gds/client";
 import type { ReactNode } from "react";
+import { COLOR_SCHEME, siteTheme } from "@/theme/site";
 
-/** Single app-wide GDS provider. Editorial public theme matches a docs / SSOT site. */
+/** Single app-wide GDS provider. */
 export function Providers({ children }: { children: ReactNode }) {
   return (
-    <GdsProvider defaultColorScheme="light" theme={gdsEditorialPublicTheme}>
+    <GdsProvider theme={siteTheme} forceColorScheme={COLOR_SCHEME}>
       {children}
     </GdsProvider>
   );

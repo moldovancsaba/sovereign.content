@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocShell, DocCallout } from "@/components/DocShell";
+import {
+  DocCallout,
+  DocShell,
+  DocTable,
+  DocTableBody,
+  DocTableCell,
+  DocTableHead,
+  DocTableHeader,
+  DocTableRow,
+} from "@/components/DocShell";
 
 export const metadata: Metadata = {
   title: "Repositories",
@@ -11,7 +20,7 @@ export default function RepositoriesPage() {
     <DocShell
       current="/repos"
       title={`Repositories`}
-      lead={`The sovereign system spans two GitHub repositories. Agents must commit and push them{{" "}} separately — never mix process SSOT into a vertical tree or park vertical code only in this docs repo.`}
+      lead={`The sovereign system spans two GitHub repositories. Agents must commit and push them separately — never mix process SSOT into a vertical tree or park vertical code only in this docs repo.`}
     >
 
       <DocCallout>This site (<code>sovereign.content</code> → <code>main</code>) is process transfer knowledge.
@@ -19,42 +28,42 @@ export default function RepositoriesPage() {
         content lives on the <em>vertical</em> branch only.</DocCallout>
 
       <h2>Split</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Concern</th>
-            <th>Repository</th>
-            <th>Push target</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Doctrine, jobs, playbooks, recommendations</td>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Concern</DocTableHeader>
+            <DocTableHeader>Repository</DocTableHeader>
+            <DocTableHeader>Push target</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>Doctrine, jobs, playbooks, recommendations</DocTableCell>
+            <DocTableCell>
               <a href="https://github.com/moldovancsaba/sovereign.content">
                 moldovancsaba/sovereign.content
               </a>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <code>main</code> (Vercel → this site)
-            </td>
-          </tr>
-          <tr>
-            <td>Padel Africa engine, CLIs, vertical docs, content archive</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Padel Africa engine, CLIs, vertical docs, content archive</DocTableCell>
+            <DocTableCell>
               <a href="https://github.com/moldovancsaba/management">moldovancsaba/management</a>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               Feature branch → <code>release/padel-africa</code>
-            </td>
-          </tr>
-          <tr>
-            <td>Live listings / About / media</td>
-            <td>Mongo (<code>padel-africa</code>)</td>
-            <td>—</td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>Live listings / About / media</DocTableCell>
+            <DocTableCell>Mongo (<code>padel-africa</code>)</DocTableCell>
+            <DocTableCell>—</DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
 
       <h2>Commit rules</h2>
       <ol>

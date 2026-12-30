@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocShell } from "@/components/DocShell";
+import {
+  DocCode,
+  DocShell,
+  DocTable,
+  DocTableBody,
+  DocTableCell,
+  DocTableHead,
+  DocTableHeader,
+  DocTableRow,
+} from "@/components/DocShell";
 
 export const metadata: Metadata = {
   title: "Jobs",
@@ -11,7 +20,7 @@ export default function JobsPage() {
     <DocShell
       current="/jobs"
       title={`Jobs`}
-      lead={`Portable job contracts. Adopter verticals implement these as npm run catalog:*{{" "}} scripts (and optional HTTP cron twins). Agents call the CLI form — no CRON_SECRET required for Cloud Agent ticks.`}
+      lead={`Portable job contracts. Adopter verticals implement these as npm run catalog:* scripts (and optional HTTP cron twins). Agents call the CLI form — no CRON_SECRET required for Cloud Agent ticks.`}
     >
 
       <h2>catalog:quality-loop</h2>
@@ -69,14 +78,14 @@ export default function JobsPage() {
         <a href="https://github.com/moldovancsaba/management/pull/227">#227</a>
         ).
       </p>
-      <pre>{`npm run catalog:self-heal -- --status
+      <DocCode code={`npm run catalog:self-heal -- --status
 npm run catalog:about-curate -- --limit 15
 npm run catalog:quality-loop -- --score-limit 100 --improve-limit 40
 npm run catalog:media-curate -- --limit 25          # R2 primary / ImgBB backup
 npm run catalog:hygiene
 npm run serving:reconcile -- --limit 200
 npm run catalog:find -- --until-found --max-cells 8 # agent executes briefs
-npm run catalog:autopilot -- --ticks 10 --requeue-limit 10`}</pre>
+npm run catalog:autopilot -- --ticks 10 --requeue-limit 10`} />
       <ul>
         <li>
           Settled ticks (<code>considered=0</code> / <code>alreadyGood=100</code> /{" "}
@@ -103,50 +112,50 @@ npm run catalog:autopilot -- --ticks 10 --requeue-limit 10`}</pre>
         <code>--until-found</code> and OG scrape → R2. Export <em>orchestration</em>, not domain
         fixtures.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Adopt from SC / padel</th>
-            <th>Keep ClassScout-local</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Adopt from SC / padel</DocTableHeader>
+            <DocTableHeader>Keep ClassScout-local</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>
               <code>catalog:self-heal</code> (pause Find when About debt hot; surface operator
               feedback)
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <code>catalog-loop:forever</code> / fair-use seed queue
-            </td>
-          </tr>
-          <tr>
-            <td>About quality bar ~75; locality name-drop alone ≠ pass</td>
-            <td>Multi-city ↔ borough integrity / mis-geo hide</td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>About quality bar ~75; locality name-drop alone ≠ pass</DocTableCell>
+            <DocTableCell>Multi-city ↔ borough integrity / mis-geo hide</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <code>serving:reconcile</code> in sparse-timer after about/media
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <code>generated_art_only</code> media default
-            </td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <code>catalog:archive-snapshot</code>; contact enrich hygiene;{" "}
               <code>check:cron-cli-twins</code>
-            </td>
-            <td>Strict ingest schema / E.164 product gate</td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Strict ingest schema / E.164 product gate</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <code>--until-found</code> as <em>complement</em> when seed queue idles
-            </td>
-            <td>Client-feedback P0/P1 hygiene depth beyond base SC contract</td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+            <DocTableCell>Client-feedback P0/P1 hygiene depth beyond base SC contract</DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
       <p>
         Vertical alias map: ClassScout{" "}
         <a href="https://github.com/moldovancsaba/classscout/blob/main/docs/sovereign-content-alignment.md">
@@ -186,8 +195,8 @@ npm run catalog:autopilot -- --ticks 10 --requeue-limit 10`}</pre>
         <code>--record-process</code>. Guide (management):{" "}
         <code>docs/padel-africa-self-heal.md</code>.
       </p>
-      <pre>{`npm run catalog:self-heal -- --status
-npm run catalog:self-heal -- --brief`}</pre>
+      <DocCode code={`npm run catalog:self-heal -- --status
+npm run catalog:self-heal -- --brief`} />
       <p>
         Feedback audit (historical collectors vs consumers): management{" "}
         <a href="https://github.com/moldovancsaba/management/blob/release/padel-africa/docs/padel-africa-self-heal-feedback-audit-2026-09-24.md">
@@ -257,7 +266,7 @@ npm run catalog:self-heal -- --brief`}</pre>
           thresholds, product-intent operator notes, thin single-source seeds)
         </li>
       </ul>
-      <pre>{`npm run catalog:self-heal -- --digest`}</pre>
+      <DocCode code={`npm run catalog:self-heal -- --digest`} />
       <p>
         Plan: <code>plan-sovereign-self-improve-loop.md</code>. Management guide:{" "}
         <code>docs/padel-africa-self-heal-hitl.md</code>.
@@ -303,11 +312,11 @@ npm run catalog:self-heal -- --brief`}</pre>
         <code>--until-found</code> (do-until-seed campaign); CLI plans/seeds only — the agent must
         WebSearch and verify the evidence bar.
       </p>
-      <pre>{`npm run catalog:find -- --until-found --max-cells 8
+      <DocCode code={`npm run catalog:find -- --until-found --max-cells 8
 # Agent: execute firstBrief cells → seed OR zero-result → stop on seeded
 npm run catalog:find -- --fixture=scripts/data/<country>-verified.json --dry-run
 npm run catalog:find -- --fixture=scripts/data/<country>-verified.json
-npm run catalog:find -- --record-attempt --cc=XX --city="City" --outcome=seeded`}</pre>
+npm run catalog:find -- --record-attempt --cc=XX --city="City" --outcome=seeded`} />
       <ul>
         <li>
           Never invent phones, emails, ages, or court counts. Honest{" "}
@@ -487,133 +496,133 @@ npm run catalog:find -- --record-attempt --cc=XX --city="City" --outcome=seeded`
         <code>forever.sh</code> as-is — port the contracts. Plan:{" "}
         <code>recommendations/inbox/plan-classscout-recs-6-21.md</code>.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Issue</th>
-            <th>Contract</th>
-            <th>Dry-run check</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>#6</td>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Issue</DocTableHeader>
+            <DocTableHeader>Contract</DocTableHeader>
+            <DocTableHeader>Dry-run check</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>#6</DocTableCell>
+            <DocTableCell>
               Street-line accept (Court/Terrace/Concourse/… Way) + reject CSS/prose; weak-copy
               chrome (<code>{"{tokens}"}</code>, Contact-form). Engine: <code>isStreetLevel</code>{" "}
               before Nominatim.
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <code>catalog:hygiene --dry-run --passes geo</code> skips non-street line1
-            </td>
-          </tr>
-          <tr>
-            <td>#7</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#7</DocTableCell>
+            <DocTableCell>
               Vertical twins: thin npm aliases to SC <code>catalog:*</code> names; dry-run first;
               sparse-timer vs forever.
-            </td>
-            <td>See Adopting / Cursor</td>
-          </tr>
-          <tr>
-            <td>#8</td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>See Adopting / Cursor</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#8</DocTableCell>
+            <DocTableCell>
               <code>media-curate --policy allow_og_scrape|generated_art_only</code>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <code>--dry-run --policy generated_art_only</code> → applied=0 scrape
-            </td>
-          </tr>
-          <tr>
-            <td>#10</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#10</DocTableCell>
+            <DocTableCell>
               Find/autopilot: deep multi-page enrich <strong>before</strong> street gate; prefer
               /contact /locations; page streets rank above seed.address.
-            </td>
-            <td>Find ports: page street wins over junk seed</td>
-          </tr>
-          <tr>
-            <td>#11</td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Find ports: page street wins over junk seed</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#11</DocTableCell>
+            <DocTableCell>
               Dedupe <code>sourceUrls</code> within-doc before upsert; do not mark seeds done on
               within-doc duplicate rejects; revive false <code>duplicate_source_url</code> dones.
-            </td>
-            <td>Autopilot/Find dry-run does not retire seeds on within-doc dupes</td>
-          </tr>
-          <tr>
-            <td>#12</td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Autopilot/Find dry-run does not retire seeds on within-doc dupes</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#12</DocTableCell>
+            <DocTableCell>
               Quality-loop: open recs for priority public gaps; Improve consumes open recs before
               oldest soft blanks; settle applied/skipped/failed (+ cooldown). Optional{" "}
               <code>CATALOG_IMPROVE_PREFER_LANE</code> after recs — soft blanks stay soft.
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <code>catalog:quality-loop --dry-run</code>
-            </td>
-          </tr>
-          <tr>
-            <td>#13</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#13</DocTableCell>
+            <DocTableCell>
               Hygiene must <code>close()</code> Mongo in <code>finally</code> and exit 0/1 — hung
               after green summary = client leak.
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <code>catalog:hygiene --dry-run --limit 1</code> returns &lt;30s
-            </td>
-          </tr>
-          <tr>
-            <td>#15</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#15</DocTableCell>
+            <DocTableCell>
               Region from pack territory ladder / registry before free-text city; outside primary
               market → hide or inventory-only (padel: continent Africa scope).
-            </td>
-            <td>Territory gate / quarantine-outside-territory dry-run</td>
-          </tr>
-          <tr>
-            <td>#16</td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Territory gate / quarantine-outside-territory dry-run</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#16</DocTableCell>
+            <DocTableCell>
               Never invent default age search buckets. Empty ages = “Age not confirmed”; Improve
               fills from official pages only.
-            </td>
-            <td>No invented 3–5/6–8/9–12 triples on blank sources</td>
-          </tr>
-          <tr>
-            <td>#17</td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>No invented 3–5/6–8/9–12 triples on blank sources</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#17</DocTableCell>
+            <DocTableCell>
               Reject placeholder emails/phones (<code>your@email.com</code>, all-zero) at
               Find/upsert; clear &gt; publish.
-            </td>
-            <td>Structured extract drops <code>+18000000000</code></td>
-          </tr>
-          <tr>
-            <td>#19</td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Structured extract drops <code>+18000000000</code></DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#19</DocTableCell>
+            <DocTableCell>
               Delivery labels: <code>host_sites</code> = “Partner venues”; only{" "}
               <code>in_home</code> = “Comes to you”.
-            </td>
-            <td>Card fact for host_sites ≠ Comes to you</td>
-          </tr>
-          <tr>
-            <td>#20</td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Card fact for host_sites ≠ Comes to you</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#20</DocTableCell>
+            <DocTableCell>
               Quarantine weak-About (store-policy / careers / DONATE / April Fool); strong-identity
               dupe (same phone+street) → hide weaker twin.
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               <code>validatePublicDescription</code> flags careers/donate chrome
-            </td>
-          </tr>
-          <tr>
-            <td>#21</td>
-            <td>
+            </DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>#21</DocTableCell>
+            <DocTableCell>
               Direct-Mongo repair = schema-subset only. Repair notes in script report — never{" "}
               <code>$set</code> audit keys like <code>lastContentRepair*</code> that break ingest
               422.
-            </td>
-            <td>Repair script report-only; ingest Improve accepts patch</td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+            <DocTableCell>Repair script report-only; ingest Improve accepts patch</DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
       <p>
         <strong>#18 Martial Arts collective mark:</strong> deferred — only for multi-sport verticals
         with a martial-family taxonomy. Padel Africa does not declare one.

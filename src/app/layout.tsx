@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { ColorSchemeScript, mantineHtmlProps } from "@mantine/core";
+import { getGdsAppearanceScript } from "@sovereignsquad/gds-theme/server";
 import { Providers } from "./providers";
 import { SiteDocsShell } from "@/components/SiteDocsShell";
-import "@mantine/core/styles.css";
-import "@sovereignsquad/gds-theme/styles.css";
-import "./globals.css";
+import { COLOR_SCHEME, headingFontStylesheetUrl, presetDocument } from "@/theme/site";
+import "@sovereignsquad/gds/styles.css";
 
 export const metadata: Metadata = {
   title: {
@@ -18,9 +17,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" {...mantineHtmlProps} data-gds-theme-preset="editorial">
+    <html lang="en" {...presetDocument.htmlAttributes} suppressHydrationWarning>
       <head>
-        <ColorSchemeScript defaultColorScheme="light" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: getGdsAppearanceScript({ forceColorScheme: COLOR_SCHEME }),
+          }}
+        />
+        <style dangerouslySetInnerHTML={{ __html: presetDocument.css }} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {headingFontStylesheetUrl ? <link rel="stylesheet" href={headingFontStylesheetUrl} /> : null}
       </head>
       <body>
         <Providers>

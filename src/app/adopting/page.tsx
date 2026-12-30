@@ -1,6 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocShell } from "@/components/DocShell";
+import {
+  DocCode,
+  DocShell,
+  DocTable,
+  DocTableBody,
+  DocTableCell,
+  DocTableHead,
+  DocTableHeader,
+  DocTableRow,
+} from "@/components/DocShell";
 
 export const metadata: Metadata = {
   title: "Adopting",
@@ -11,7 +20,7 @@ export default function AdoptingPage() {
     <DocShell
       current="/adopting"
       title={`Adopting`}
-      lead={`Bring another project onto the sovereign content loop. For the full agent playbook (dual repo, archive-backup, timers, reliability habits), start at{{" "}} Implement. This page is the short checklist.`}
+      lead={`Bring another project onto the sovereign content loop. For the full agent playbook (dual repo, archive-backup, timers, reliability habits), start at Implement. This page is the short checklist.`}
     >
 
       <h2>1. Decide the environment</h2>
@@ -62,56 +71,56 @@ export default function AdoptingPage() {
       </p>
 
       <h2>4. Wire secrets</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Secret</th>
-            <th>Required for</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
+      <DocTable>
+        <DocTableHead>
+          <DocTableRow>
+            <DocTableHeader>Secret</DocTableHeader>
+            <DocTableHeader>Required for</DocTableHeader>
+          </DocTableRow>
+        </DocTableHead>
+        <DocTableBody>
+          <DocTableRow>
+            <DocTableCell>
               <code>MONGODB_URI</code> (+ db / vertical)
-            </td>
-            <td>All jobs</td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+            <DocTableCell>All jobs</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <code>R2_*</code>
-            </td>
-            <td>Primary image rehost</td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Primary image rehost</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <code>IMGBB_API_KEY</code>
-            </td>
-            <td>Backup image rehost</td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Backup image rehost</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <code>PUBLIC_SITE_ORIGIN</code>
-            </td>
-            <td>Listing page-snapshot fallback</td>
-          </tr>
-          <tr>
-            <td>
+            </DocTableCell>
+            <DocTableCell>Listing page-snapshot fallback</DocTableCell>
+          </DocTableRow>
+          <DocTableRow>
+            <DocTableCell>
               <code>AI_GATEWAY_API_KEY</code>
-            </td>
-            <td>
+            </DocTableCell>
+            <DocTableCell>
               Optional free-text autopilot only — <strong>do not</strong> use on Cloud Agent
               about/quality/media/hygiene/FIND/digest ticks
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </DocTableCell>
+          </DocTableRow>
+        </DocTableBody>
+      </DocTable>
 
       <h2>5. Prove dry-runs</h2>
-      <pre>{`npm run catalog:quality-loop -- --dry-run --score-limit 20 --improve-limit 10
+      <DocCode code={`npm run catalog:quality-loop -- --dry-run --score-limit 20 --improve-limit 10
 npm run catalog:media-curate -- --dry-run --limit 5
 npm run catalog:about-curate -- --list
 npm run catalog:hygiene -- --dry-run --passes contact --limit 5
-npm run catalog:find -- --until-found --max-cells 8`}</pre>
+npm run catalog:find -- --until-found --max-cells 8`} />
       <p>
         Only then enable writes and timers. Prefer <code>--until-found</code> over bare{" "}
         <code>--status</code> for growth ticks — the agent executes <code>firstBrief</code> cells

@@ -1,34 +1,59 @@
 {
   "schemaVersion": 1,
-  "gdsVersion": "6.7.0",
-  "productArchetype": "docs",
+  "gdsVersion": "7.18.0",
+  "productArchetype": "public",
   "supportedEntryPoints": [
-    "@sovereignsquad/gds-theme/client",
-    "@sovereignsquad/gds-theme/server",
-    "@sovereignsquad/gds-core/client",
-    "@sovereignsquad/gds-core/server"
+    "@sovereignsquad/gds",
+    "@sovereignsquad/gds/client",
+    "@sovereignsquad/gds-theme/server"
   ],
   "requiredContracts": [
     "GdsProvider",
     "DocsShell",
-    "DocsPageShell"
+    "DocsPageShell",
+    "GdsProse",
+    "SidebarNav",
+    "DocsCodeBlock",
+    "InlineAlert",
+    "EditorialHero",
+    "EditorialCard",
+    "FeatureBand"
   ],
   "localAdapters": [],
   "approvedExceptions": [],
-  "migrationStatus": "foundational",
+  "migrationStatus": "governed",
   "owner": "sovereign-content",
-  "lastReviewedAt": "2026-09-23",
+  "lastReviewedAt": "2026-12-30",
   "compliance": {
+    "strictMode": true,
+    "rawCssValues": {
+      "enabled": true
+    },
     "documentationPaths": [
       "README.md"
     ],
-    "themeOwnershipPaths": [
-      "src/app/providers.tsx"
+    "staleDocumentationReferences": [
+      "vendor/*.tgz"
     ],
-    "staleDocumentationReferences": [],
-    "protectedSurfacePaths": [],
+    "protectedSurfacePaths": [
+      "src"
+    ],
     "bannedImports": [
-      "tailwindcss"
+      "tailwindcss",
+      "@tabler/icons-react",
+      "@mantine/core",
+      "@mantine/dates",
+      "@mantine/hooks",
+      "@mantine/modals",
+      "@mantine/notifications",
+      "@mantine/core/styles.css",
+      "@mantine/dates/styles.css",
+      "@mantine/notifications/styles.css"
+    ],
+    "ignorePaths": [
+      "content.classscout/scripts/deep-enrich-scan.mjs",
+      "content.padelafrica/ingest/buildStructuredSourceText.ts",
+      "content.sportolok/scripts/fair-use-discovery/lib/hungarianExtract.ts"
     ]
   }
 }
